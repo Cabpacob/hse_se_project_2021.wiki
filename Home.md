@@ -20,7 +20,11 @@
 ### Examples
 ##### The largest ocean in the world?
 
-`taskQuiz "The largest ocean in the world?" (OneOf ["Pacific", "Atlantic", "Other"]) 0 oneZeroConstraints`
+The problem assumes that there can only be one correct answer. The student must give the number of the item he or she thinks is correct as the answer.
+
+```
+taskQuiz "The largest ocean in the world?" (OneOf ["Pacific", "Atlantic", "Other"]) 0 oneZeroConstraints`
+```
 
 Answers:
 * `Just 4 -> Score 0`
@@ -30,7 +34,10 @@ Answers:
 * `Nothing -> Score 0`
 
 ##### Name all directions of the world
-`taskMultipleRequired "Name all directions of the world" (AllOf [("North", 1), ("East", 1), ("West", 1), ("South", 1)]) oneZeroConstraints`
+A task in which you have to list all the correct answers. If only part of the answers are listed, the student will receive fractional points.
+```
+taskMultipleRequired "Name all directions of the world" (AllOf [("North", 1), ("East", 1), ("West", 1), ("South", 1)]) oneZeroConstraints
+```
 
 Answers:
 * `Just ["North", "East", "West", "South"] -> Score 1`
